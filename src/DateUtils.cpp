@@ -34,13 +34,16 @@ std::string DateUtils::formatDate(const std::tm& tm) {
 
 std::tm DateUtils::parseDate(const std::string& date) {
     if (date.size() < 10) throw std::invalid_argument("Invalid date: " + date);
+
     std::tm t{};
     t.tm_year = std::stoi(date.substr(0, 4)) - 1900;
 
-    int first  = std::stoi(date.substr(5, 2));
-    int second = std::stoi(date.substr(8, 2));
-    t.tm_mday = first;
-    t.tm_mon  = second - 1;
+    int month = std::stoi(date.substr(5, 2));
+    int day   = std::stoi(date.substr(8, 2));
+
+    t.tm_mon  = month - 1;
+    t.tm_mday = day;
+
     t.tm_isdst = -1;
     return t;
 }
