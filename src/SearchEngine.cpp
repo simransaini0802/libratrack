@@ -40,6 +40,7 @@ std::vector<SearchResult> SearchEngine::fuzzyMatch(const std::string& query) con
 
 std::vector<Book*> SearchEngine::searchByAuthor(const std::string& query) const {
     std::vector<Book*> results;
+
     std::string q = query;
     std::transform(q.begin(), q.end(), q.begin(), ::tolower);
 
@@ -47,17 +48,12 @@ std::vector<Book*> SearchEngine::searchByAuthor(const std::string& query) const 
         std::string author = book.getAuthor();
         std::transform(author.begin(), author.end(), author.begin(), ::tolower);
 
-        std::string last_word;
-        size_t pos = author.rfind(' ');
-        if (pos != std::string::npos)
-            last_word = author.substr(pos + 1);
-        else
-            last_word = author;
-
-        if (last_word.find(q) != std::string::npos) {
+        // Check anywhere in the author name
+        if (author.find(q) != std::string::npos) {
             results.push_back(const_cast<Book*>(&book));
         }
     }
+
     return results;
 }
 
